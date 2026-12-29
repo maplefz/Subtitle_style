@@ -321,7 +321,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             const seconds = Math.floor(totalSeconds % 60)
                 .toString()
                 .padStart(2, '0');
-            const centiseconds = Math.floor((totalSeconds % 1) * 100)
+            // 先还原 SRT 的整数毫秒，再截断到 ASS 的厘秒精度，避免浮点误差。
+            const milliseconds = Math.round((totalSeconds % 1) * 1000);
+            const centiseconds = Math.floor(milliseconds / 10)
                 .toString()
                 .padStart(2, '0');
             return `${hours}:${minutes}:${seconds}.${centiseconds}`;
